@@ -18,6 +18,15 @@ const server = http.createServer(async (req, res) => {
       if (info?.isFile()) { file = candidate; size = info.size; break; }
     }
     if (!file) { status = 404; file = resolve(root,"404.html"); size = (await stat(file)).size; }
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+    if (range && status === 200) {
+      const start = Number(range[1]);
+      const end = range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      if (start > end) { res.writeHead(416).end(); return; }
+      res.writeHead(206, { "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end-start+1, "Accept-Ranges": "bytes" });
+      if (req.method === "HEAD") res.end(); else createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
     res.writeHead(status, {"Content-Type": types[extname(file)] || "application/octet-stream", "Content-Length": size});
     if (req.method === "HEAD") res.end(); else createReadStream(file).pipe(res);
   } catch { res.writeHead(400).end(); }
