@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.Bi-D_2cA.mjs";function t(e,t){return{description:`tbd® designs and ships production-ready automation systems that remove busywork while keeping teams in control.`,favicon:`/assets/framerusercontent.com/assets/mfeIjnmZQsxW2aMIgK9apVcU.png`,robots:`max-image-preview:large`,socialImage:`/assets/framerusercontent.com/assets/RM9bavTszQfCA08An68bS1iY9k.jpg`,title:`tbd® — Workflow Studio`}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
+//# sourceMappingURL=siteMetadata.j7pgXMMo.mjs.map
