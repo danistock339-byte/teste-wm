@@ -13,7 +13,7 @@ const server = http.createServer(async (req, res) => {
     const base = resolve(root, "." + (path || "/index"));
     if (!base.startsWith(root + sep)) { res.writeHead(400).end(); return; }
     let file, size, status = 200;
-    for (const candidate of [base, base + ".html"]) {
+    for (const candidate of [base, base + ".html", resolve(base, "index.html")]) {
       const info = await stat(candidate).catch(() => null);
       if (info?.isFile()) { file = candidate; size = info.size; break; }
     }
